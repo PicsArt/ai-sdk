@@ -214,6 +214,8 @@ export type ModelInputById = {
   "qwen-image-2": { prompt: string; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; };
   "qwen-image-2-pro": { prompt: string; negativePrompt?: string; resolution?: "2048x2048" | "2688x1536" | "1536x2688" | "2368x1728" | "1728x2368"; count?: 1 | 2 | 4 | 6; enhancePrompt?: boolean; imageUrls?: string[]; seed?: number; };
   "qwen-image-3.0-pro": { prompt: string; negativePrompt?: string; resolution?: "2048x2048" | "2688x1536" | "1536x2688" | "2368x1728" | "1728x2368"; count?: 1 | 2 | 4 | 6; enhancePrompt?: boolean; imageUrls?: string[]; seed?: number; promptExtendMode?: "direct" | "agent"; enableThinking?: boolean; };
+  "qwen-audio-3.1-tts-next": { prompt: string; audioUrls?: string[]; format?: "wav" | "mp3"; sampleRate?: 8000 | 16000 | 24000 | 44100 | 48000; channels?: 1 | 2; volume?: number; rate?: number; seed?: number; };
+  "qwen-audio-3.1-tts-flash": { prompt: string; voiceId?: string; format?: "mp3" | "wav"; sampleRate?: 8000 | 12000 | 16000 | 22050 | 24000 | 44100 | 48000; volume?: number; rate?: number; pitch?: number; seed?: number; };
   "recraft-creative-upscale": { imageUrls: [string, ...string[]]; };
   "recraft-crisp-upscale": { imageUrls: [string, ...string[]]; };
   "recraft-explore": { prompt: string; aspectRatio?: "1:1" | "4:3" | "3:4" | "3:2" | "2:3" | "16:9" | "9:16" | "2:1" | "1:2"; };

@@ -21,7 +21,6 @@ export type ModelInputById = {
   "claude-opus-4-8": { prompt: string; imageUrls?: string[]; };
   "claude-opus-5": { prompt: string; imageUrls?: string[]; };
   "claude-opus-5-5": { prompt: string; imageUrls?: string[]; };
-  "claude-sonnet-4-5": { prompt: string; imageUrls?: string[]; };
   "claude-sonnet-4-6": { prompt: string; imageUrls?: string[]; };
   "claude-sonnet-5": { prompt: string; imageUrls?: string[]; };
   "creatify-aurora": { prompt?: string; imageUrls: [string, ...string[]]; audioUrl: string; };
@@ -85,24 +84,24 @@ export type ModelInputById = {
   "gpt-5": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
   "gpt-5-mini": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
   "gpt-5.1": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-5.2": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-5.5": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-5.6-luna": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-5.6-sol": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-5.6-terra": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-6-astra": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-6-luna": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-6-sol": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-6.1-sol": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-6.1-terra": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-6.2-astra": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
-  "gpt-6.2-sol": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high"; };
+  "gpt-5.2": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-5.5": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-5.6-luna": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-5.6-sol": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-5.6-terra": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-6-astra": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-6-luna": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-6-sol": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-6.1-sol": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-6.1-terra": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-6.2-astra": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
+  "gpt-6.2-sol": { prompt: string; imageUrls?: string[]; thinking?: "off" | "low" | "medium" | "high" | "xhigh"; };
   "gpt-image-1": { prompt: string; aspectRatio?: "1:1" | "3:2" | "2:3" | "16:9" | "9:16" | "4:3" | "3:4"; quality?: "high" | "medium" | "low"; background?: "opaque" | "transparent"; outputFormat?: "png" | "jpeg" | "webp"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; };
   "gpt-image-1.5": { prompt: string; aspectRatio?: "1:1" | "3:2" | "2:3" | "16:9" | "9:16" | "4:3" | "3:4"; quality?: "high" | "medium" | "low"; background?: "opaque" | "transparent"; outputFormat?: "png" | "jpeg" | "webp"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; };
   "gpt-image-2": { prompt: string; aspectRatio?: "1:1" | "3:2" | "2:3" | "16:9" | "9:16" | "4:3" | "3:4" | "auto"; quality?: "high" | "medium" | "low"; outputFormat?: "png" | "jpeg" | "webp"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; };
   "gpt-image-2.5-flare": { prompt: string; aspectRatio?: "1:1" | "3:2" | "2:3" | "16:9" | "9:16" | "4:3" | "3:4" | "auto"; resolution?: "1K" | "2K" | "4K"; size?: string; quality?: "max" | "xhigh" | "high" | "medium" | "low"; background?: "opaque" | "transparent" | "auto"; outputFormat?: "png" | "jpeg" | "webp"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; markupUrl?: string; };
   "gpt-image-2.5-sunburst": { prompt: string; aspectRatio?: "1:1" | "3:2" | "2:3" | "16:9" | "9:16" | "4:3" | "3:4" | "auto"; resolution?: "1K" | "2K" | "4K"; size?: string; quality?: "max" | "xhigh" | "high" | "medium" | "low"; background?: "opaque" | "transparent" | "auto"; outputFormat?: "png" | "jpeg" | "webp"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; markupUrl?: string; };
-  "grok-4.7": { prompt: string; imageUrls?: string[]; thinking?: "low" | "medium" | "high"; };
+  "grok-4.7": { prompt: string; imageUrls?: string[]; thinking?: "low" | "medium" | "high" | "xhigh"; };
   "grok-edit-video": { prompt: string; videoUrl: string; };
   "grok-extend-video": { prompt: string; duration?: 3 | 5 | 6 | 8 | 10; videoUrl: string; };
   "grok-imagine-image": { prompt: string; aspectRatio?: "1:1" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3" | "2:1" | "1:2" | "19.5:9" | "9:19.5" | "20:9" | "9:20"; resolution?: "1k" | "2k"; count?: 1 | 2 | 4; imageUrls?: string[]; };
@@ -133,9 +132,9 @@ export type ModelInputById = {
   "ideogram-v4": { prompt: string; aspectRatio?: "1:1" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3" | "5:4" | "4:5" | "8:5" | "5:8" | "2:1" | "1:2" | "3:1" | "1:3"; resolution?: "1K" | "2K"; renderingSpeed?: "TURBO" | "DEFAULT" | "QUALITY"; enableCopyrightDetection?: boolean; imageUrls?: string[]; imageWeight?: number; };
   "ideogram-vector-1": { prompt: string; imageUrls?: string[]; aspectRatio?: "auto" | "1:1" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3" | "5:4" | "4:5" | "16:10" | "10:16" | "2:1" | "1:2" | "3:1" | "1:3" | "4:1" | "1:4"; quality?: "low" | "medium" | "high"; count?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; seed?: number; };
   "ideogram-vector-1-vectorize": { startFrame: string; mode?: "default" | "simple"; };
-  "kimi-k3": { prompt: string; imageUrls?: string[]; thinking?: "low" | "high"; };
-  "kimi-k3.1-pro": { prompt: string; imageUrls?: string[]; thinking?: "low" | "high"; };
-  "kimi-k3.1-pro-highspeed": { prompt: string; imageUrls?: string[]; thinking?: "low" | "high"; };
+  "kimi-k3": { prompt: string; imageUrls?: string[]; thinking?: "low" | "high" | "max"; };
+  "kimi-k3.1-pro": { prompt: string; imageUrls?: string[]; thinking?: "low" | "high" | "max"; };
+  "kimi-k3.1-pro-highspeed": { prompt: string; imageUrls?: string[]; thinking?: "low" | "high" | "max"; };
   "kling-3.0-image": { prompt: string; aspectRatio?: "16:9" | "9:16" | "1:1" | "21:9" | "4:3" | "3:2" | "2:3" | "3:4"; resolution?: "1k" | "2k" | "4k"; count?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9; imageUrls?: string[]; };
   "kling-avatar": { prompt?: string; renderingSpeed?: "std" | "pro"; imageUrls: [string, ...string[]]; audioUrl: string; audioId?: string; };
   "kling-image-4.0": { prompt: string; resultType?: "single" | "series" | "long_image"; aspectRatio?: "auto" | "16:9" | "9:16" | "1:1" | "21:9" | "4:3" | "3:2" | "2:3" | "3:4"; resolution?: "1k" | "2k" | "4k" | "8k"; count?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; skill?: "ecommerce" | "webpage"; length?: "short" | "medium" | "long"; imageUrls?: string[]; styleImageUrl?: string; subjectImageUrl?: string; elementList?: Array<{ element_id: string }>; };
@@ -187,7 +186,8 @@ export type ModelInputById = {
   "minimax-h3-max-recast": { videoUrl: string; imageUrls: [string, ...string[]]; prompt?: string; resolution?: "768p" | "1080p"; enhanceRealism?: boolean; seed?: number; enableSafetyChecker?: boolean; };
   "minimax-h3-max-turbo": { prompt: string; startFrame?: string; endFrame?: string; resolution?: "480p" | "768p" | "1080p"; duration?: number; aspectRatio?: "21:9" | "16:9" | "4:3" | "1:1" | "3:4" | "9:16"; promptExpansionMode?: "disabled" | "balanced" | "quality"; seed?: number; enableSafetyChecker?: boolean; };
   "minimax-m3": { prompt: string; imageUrls?: string[]; };
-  "minimax-m3.1-flash": { prompt: string; imageUrls?: string[]; thinking?: "low" | "medium" | "high"; };
+  "minimax-m3.1-flash": { prompt: string; imageUrls?: string[]; thinking?: "low" | "medium" | "high" | "xhigh" | "max"; };
+  "minimax-m4": { prompt: string; imageUrls?: string[]; thinking?: "low" | "medium" | "high" | "xhigh" | "max"; };
   "minimax-music-v2": { prompt: string; lyricsPrompt?: string; lyricsOptimizer?: boolean; isInstrumental?: boolean; sampleRate?: 16000 | 24000 | 32000 | 44100; bitrate?: 32000 | 64000 | 128000 | 256000; format?: "mp3" | "wav" | "pcm"; };
   "minimax-music-v3": { prompt: string; lyricsPrompt?: string; lyricsOptimizer?: boolean; isInstrumental?: boolean; sampleRate?: 16000 | 24000 | 32000 | 44100; bitrate?: 32000 | 64000 | 128000 | 256000; format?: "mp3" | "wav" | "pcm"; };
   "mirelo-sfx-2.0-text-to-audio": { prompt: string; negativePrompt?: string; duration?: number; count?: 1 | 2 | 3 | 4; format?: "wav" | "mp3" | "aac" | "flac"; bitrateKbps?: number; seed?: number; };
@@ -297,7 +297,7 @@ export type TypedModelId = keyof ModelInputById;
 export type ModelInput<M extends TypedModelId> = ModelInputById[M];
 
 /** IDs of text-generation (LLM) models — narrows generateText(). */
-export type TextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "eleven-speech-to-text" | "gemini-2.5-flash" | "gemini-3-pro" | "gemini-3.5-flash-lite" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-neon" | "gpt-4.1-mini" | "gpt-4.1-nano" | "gpt-4o" | "gpt-4o-mini" | "gpt-5" | "gpt-5-mini" | "gpt-5.1" | "gpt-5.2" | "gpt-5.5" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "grok-4.7" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed" | "minimax-h3-context-ir" | "minimax-m3" | "minimax-m3.1-flash";
+export type TextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "eleven-speech-to-text" | "gemini-2.5-flash" | "gemini-3-pro" | "gemini-3.5-flash-lite" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-neon" | "gpt-4.1-mini" | "gpt-4.1-nano" | "gpt-4o" | "gpt-4o-mini" | "gpt-5" | "gpt-5-mini" | "gpt-5.1" | "gpt-5.2" | "gpt-5.5" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.2-sol" | "grok-4.7" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed" | "minimax-h3-context-ir" | "minimax-m3" | "minimax-m3.1-flash" | "minimax-m4";
 export type TextModelInputById = Pick<ModelInputById, TextModelId>;
 
 /** IDs of structured-output (json-mode) models — narrows run()'s result type. */

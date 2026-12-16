@@ -2620,7 +2620,7 @@ function toApiError(err, workflow, id) {
 
 // package.json
 var package_default = {
-  version: "7.65.0"};
+  version: "7.66.0"};
 
 // src/client/transport.ts
 var GATEWAY_HEADERS = {

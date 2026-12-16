@@ -78,6 +78,7 @@ export type ModelInputById = {
   "gemini-omni-1.1-flash-preview": { prompt: string; aspectRatio?: "16:9" | "9:16"; resolution?: "360p" | "720p" | "1080p" | "4k"; duration?: 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10; startFrame?: string; endFrame?: string; imageUrls?: string[]; videoUrl?: string; videoUrls?: string[]; };
   "gemini-omni-1.2-flash": { prompt: string; aspectRatio?: "16:9" | "9:16"; resolution?: "360p" | "720p" | "1080p" | "4k"; duration?: 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15; startFrame?: string; endFrame?: string; imageUrls?: string[]; videoUrl?: string; videoUrls?: string[]; task?: "edit" | "extend"; };
   "gemini-decision-1": { input: string; imageUrls?: string[]; questions: Record<string, { type: "noul" | "choice" | "score"; instructions: string; criteria?: unknown }>; };
+  "gemini-decision-2": { input: string; imageUrls?: string[]; questions: Record<string, { type: "noul" | "choice" | "score"; instructions: string; criteria?: unknown }>; };
   "gemini-omni-flash-preview": { prompt: string; aspectRatio?: "16:9" | "9:16"; duration?: 3 | 5 | 6 | 8 | 10; imageUrls?: string[]; videoUrl?: string; };
   "gpt-4.1-mini": { prompt: string; imageUrls?: string[]; };
   "gpt-4.1-nano": { prompt: string; imageUrls?: string[]; };
@@ -309,7 +310,7 @@ export type TextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-
 export type TextModelInputById = Pick<ModelInputById, TextModelId>;
 
 /** IDs of structured-output (json-mode) models — narrows run()'s result type. */
-export type JsonModelId = "elephant-1" | "gemini-decision-1" | "gpt-6-luna-decisions" | "mammoth-1" | "typesafe-evaluate";
+export type JsonModelId = "elephant-1" | "gemini-decision-1" | "gemini-decision-2" | "gpt-6-luna-decisions" | "mammoth-1" | "typesafe-evaluate";
 
 /** Ensure caller does not pass keys unsupported by the target model input shape. */
 export type NoExtraKeys<Shape, T extends Shape> = T & Record<Exclude<keyof T, keyof Shape>, never>;

@@ -199,6 +199,8 @@ export type ModelInputById = {
   "mirelo-sfx-2.0-video-to-audio": { videoUrl: string; prompt?: string; negativePrompt?: string; preserveSpeech?: boolean; duration?: number; count?: 1 | 2 | 3 | 4; format?: "wav" | "mp3" | "aac" | "flac"; bitrateKbps?: number; seed?: number; };
   "mirelo-sfx-2.0-video-to-video": { videoUrl: string; prompt?: string; negativePrompt?: string; preserveSpeech?: boolean; duration?: number; count?: 1 | 2 | 3 | 4; seed?: number; };
   "muse-image-1.0": { prompt: string; aspectRatio?: "1:1" | "3:2" | "2:3" | "16:9" | "9:16" | "4:3" | "3:4"; reasoningStrength?: "low" | "high"; moderation?: "auto" | "low" | "none"; enableImageSearch?: boolean; enableWebSearch?: boolean; enableShell?: boolean; outputFormat?: "png" | "jpeg" | "webp"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; };
+  "muse-image-2.0": { prompt: string; aspectRatio?: "auto" | "1:1" | "3:2" | "2:3" | "16:9" | "9:16" | "4:3" | "3:4" | "21:9"; reasoningStrength?: "low" | "high"; outputFormat?: "webp" | "png" | "jpeg"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; };
+  "muse-video-2.0": { prompt: string; duration?: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30; aspectRatio?: "16:9" | "9:16" | "4:3" | "3:4" | "1:1" | "21:9" | "auto"; imageUrls?: string[]; videoUrls?: string[]; audioUrls?: string[]; videoUrl?: string; };
   "ovi": { prompt: string; size?: "9:16" | "16:9" | "1:1" | "9:16+" | "16:9+" | "2:5" | "5:2"; imageUrls?: string[]; };
   "picsart-change-bg": { imageUrls: [string, ...string[]]; prompt: string; };
   "picsart-enhance": { imageUrls: [string, ...string[]]; };

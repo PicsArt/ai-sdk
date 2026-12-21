@@ -289,6 +289,9 @@ export type ModelInputById = {
   "topaz-upscale-image": { imageUrls: [string, ...string[]]; model?: "Standard V2" | "Standard MAX" | "Low Resolution V2" | "High Fidelity V2" | "CGI" | "Text Refine" | "Redefine" | "Recovery" | "Recovery V2" | "Wonder" | "Wonder 3"; };
   "topaz-upscale-image-generative": { imageUrls: [string, ...string[]]; model?: "Wonder 4" | "Wonder 3.5" | "Wonder 3" | "Wonder 2" | "Wonder" | "Recover 3" | "Standard MAX" | "Redefine" | "Recovery V2" | "Recovery"; };
   "topaz-upscale-video": { videoUrl: string; model?: "Proteus" | "Artemis HQ" | "Artemis MQ" | "Artemis LQ" | "Nyx" | "Nyx Fast" | "Nyx XL" | "Nyx HF" | "Gaia HQ" | "Gaia CG" | "Gaia 2" | "Starlight Precise 2.5" | "Starlight HQ" | "Starlight Mini" | "Starlight Sharp" | "Starlight Fast 2"; };
+  "topaz-image-enhance": { imageUrls: [string, ...string[]]; model?: "Standard V2" | "Low Resolution V2" | "Upscale High Fidelity V3" | "CGI" | "Text Refine"; };
+  "topaz-image-enhance-gen": { imageUrls: [string, ...string[]]; model?: "Wonder 4" | "Wonder 3.5" | "Recover 3" | "Redefine" | "Standard MAX"; };
+  "topaz-video-enhance": { videoUrl: string; model?: "prob-4" | "ahq-12" | "amq-13" | "alq-13" | "ghq-5" | "gcg-5" | "ganim-1" | "nyx-3" | "nxf-1" | "nxl-1" | "nxhf-1" | "sl-2.7" | "slf-3" | "slm-1"; };
   "typesafe-evaluate": { state: string; imageUrls?: string[]; questions: Record<string, { type: "noul" | "choice" | "score" | "box"; instructions: unknown } & Record<string, unknown>>; };
   "veed-fabric-v1": { prompt?: string; resolution?: "480p" | "720p"; imageUrls: [string, ...string[]]; audioUrl: string; };
   "veed-fabric-v1-fast": { prompt?: string; resolution?: "480p" | "720p"; imageUrls: [string, ...string[]]; audioUrl: string; };

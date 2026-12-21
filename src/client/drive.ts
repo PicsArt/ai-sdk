@@ -7,7 +7,7 @@
 import type { AuthenticatedFetch, AppType, AppIdentity } from './types.ts';
 import type { ModelDefinition } from '../core/types.ts';
 import { MAX_DRIVE_ATTRIBUTE_LENGTH, MAX_DRIVE_PROMPT_LENGTH } from '../core/limits.ts';
-import { isSeedanceDraftTask, type SeedanceDraftTask } from '../core/response.ts';
+import { isDraftTask, type DraftTask } from '../core/response.ts';
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -71,7 +71,7 @@ export interface DriveAttributes {
 /** A saved Seedance 2.5 draft — pass `draftTask` unchanged as the final's
  *  `draftTask` param until `draftExpiresAt`. */
 export interface DriveDraftInfo {
-  draftTask?: SeedanceDraftTask;
+  draftTask?: DraftTask;
   /** ISO timestamp after which the vendor no longer renders a final from it. */
   draftExpiresAt?: string;
 }
@@ -382,7 +382,7 @@ function parseAttributes(raw: unknown): Record<string, string> {
  *  or when the stored reference is not a complete one. */
 function parseDraftInfo(attrs: Record<string, string>): DriveDraftInfo {
   const draftTask = parseJsonAttr(attrs[DRAFT_TASK_ATTR]);
-  if (!isSeedanceDraftTask(draftTask)) return {};
+  if (!isDraftTask(draftTask)) return {};
   return {
     draftTask: { id: draftTask.id },
     ...(attrs[DRAFT_EXPIRES_AT_ATTR] ? { draftExpiresAt: attrs[DRAFT_EXPIRES_AT_ATTR] } : {}),

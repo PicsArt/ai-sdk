@@ -535,7 +535,7 @@ function throwIfErrorResult(result, modelName) {
     });
   }
 }
-var isSeedanceDraftTask = (value) => {
+var isDraftTask = (value) => {
   const v = value;
   return !!v && typeof v === "object" && typeof v.id === "string";
 };
@@ -2620,7 +2620,7 @@ function toApiError(err, workflow, id) {
 
 // package.json
 var package_default = {
-  version: "7.72.0"};
+  version: "7.73.0"};
 
 // src/client/transport.ts
 var GATEWAY_HEADERS = {
@@ -2990,7 +2990,7 @@ function parseAttributes(raw) {
 }
 function parseDraftInfo(attrs) {
   const draftTask = parseJsonAttr(attrs[DRAFT_TASK_ATTR]);
-  if (!isSeedanceDraftTask(draftTask)) return {};
+  if (!isDraftTask(draftTask)) return {};
   return {
     draftTask: { id: draftTask.id },
     ...attrs[DRAFT_EXPIRES_AT_ATTR] ? { draftExpiresAt: attrs[DRAFT_EXPIRES_AT_ATTR] } : {}

@@ -247,58 +247,27 @@ export interface GenerateResultItemMetadata {
   /** URL of the generated video's last frame, when the model was asked for it
    *  (`returnLastFrame`, seedance) — the seed for frame-chaining flows. */
   lastFrameUrl?: string;
-  /** The draft a Seedance 2.5 Draft generation produced — pass it back
-   *  unchanged as `draftTask` to the matching `-draft-final` model to render
-   *  the final 1080p video (valid 7 days). */
-  draftTask?: SeedanceDraftTask;
+  /** The draft a Draft mode generation (`draft: true`) produced — pass it
+   *  back unchanged as `params.draftTask` to the same model to render the
+   *  final video. Seedance 2.5 (final at 1080p or 4K, valid 7 days) and
+   *  Kling 4.5 Preview (final at 1080p, valid 14 days). */
+  draftTask?: DraftTask;
 }
 
-/** A Seedance 2.5 draft reference, as the worker issues it. The final step
- *  needs only the draft `id`; the worker resolves the rest from it. */
-export interface SeedanceDraftTask {
+/** A draft reference, as the worker issues it. The final step needs only the
+ *  draft `id`; the worker resolves the rest from it. */
+export interface DraftTask {
   id: string;
 }
 
-export const isSeedanceDraftTask = (value: unknown): value is SeedanceDraftTask => {
-  const v = value as Partial<SeedanceDraftTask> | null;
+/** @deprecated Use {@link DraftTask}: the same reference, now for every model with Draft mode. */
+export type SeedanceDraftTask = DraftTask;
+
+export const isDraftTask = (value: unknown): value is DraftTask => {
+  const v = value as Partial<DraftTask> | null;
   return !!v && typeof v === 'object'
     && typeof v.id === 'string';
 };
-
-/**
- * Build the promoted metadata for one result item — only fields a consumer
- * acts on, nothing speculative. `item` is the vendor's per-item object (an
- * `images[]` / `items[]` entry, or the whole result for single-result models);
- * `parsed` is the full contract-parsed result (carries response-level keys
- * like `last_frame_url`). `provider` gates vendor-specific promotions:
- * `image_id` means "explore image" only on recraft, `generated_voice_id` only
- * on elevenlabs, `draft_task` only on seedance — an unrelated vendor echoing
- * those key names must not leak into the typed metadata.
- */
-export function buildItemMetadata(
-  parsed: unknown,
-  item: unknown,
-  _index: number,
-  provider?: string,
-): GenerateResultItemMetadata | undefined {
-  const meta: GenerateResultItemMetadata = {};
-  const top = (parsed && typeof parsed === 'object') ? parsed as Record<string, unknown> : undefined;
-  const it = (item && typeof item === 'object' && !Array.isArray(item)) ? item as Record<string, unknown> : undefined;
-
-  if (provider === 'recraft' && typeof it?.image_id === 'string') meta.exploreImageId = it.image_id;
-  if (provider === 'elevenlabs' && typeof it?.generated_voice_id === 'string') meta.generatedVoiceId = it.generated_voice_id;
-  // The last frame rides the response next to the video url (seedance
-  // `returnLastFrame`); item-level wins if a vendor ever nests it per item.
-  const lastFrame = it?.last_frame_url ?? top?.last_frame_url;
-  if (typeof lastFrame === 'string') meta.lastFrameUrl = lastFrame;
-  // Seedance 2.5 Draft: the reference rides the response next to the video url.
-  const draftTask = top?.draft_task;
-  if (provider === 'bytedance' && isSeedanceDraftTask(draftTask)) {
-    meta.draftTask = { id: draftTask.id };
-  }
-
-  return Object.keys(meta).length > 0 ? meta : undefined;
-}
 
 export function toCompletedStatus(
   handle: WorkflowJobHandle,

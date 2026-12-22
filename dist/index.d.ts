@@ -885,7 +885,7 @@ interface DriveAttributes {
     appId?: string;
     appType?: AppType;
 }
-/** A saved Seedance 2.5 draft — pass `draftTask` unchanged as the final's
+/** A saved draft (Seedance 2.5, Kling 4.5) — pass `draftTask` unchanged as the final's
  *  `draftTask` param until `draftExpiresAt`. */
 interface DriveDraftInfo {
     draftTask?: DraftTask;

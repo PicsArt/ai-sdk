@@ -17,11 +17,10 @@ export type UserReaction = 'like' | 'dislike';
 
 const USER_REACTION_ATTR = 'userReaction';
 
-/** Attributes the seedance worker stamps on a saved Seedance 2.5 draft: its
- *  signed reference (JSON-encoded) and when the vendor drops it (ISO time).
- *  Namespaced like every custom Drive attribute (`namespace~name`). */
-const DRAFT_TASK_ATTR = 'seedance~draftTask';
-const DRAFT_EXPIRES_AT_ATTR = 'seedance~draftExpiresAt';
+/** Namespaces of the workers that stamp a saved draft: `<namespace>~draftTask`
+ *  is its reference (JSON-encoded), `<namespace>~draftExpiresAt` when the vendor
+ *  drops it (ISO time). */
+const DRAFT_ATTR_NAMESPACES = ['seedance', 'kling'];
 
 /** A folder reference in Picsart Drive. */
 export interface DriveFolder {
@@ -68,7 +67,7 @@ export interface DriveAttributes {
   appType?: AppType;
 }
 
-/** A saved Seedance 2.5 draft — pass `draftTask` unchanged as the final's
+/** A saved draft (Seedance 2.5, Kling 4.5) — pass `draftTask` unchanged as the final's
  *  `draftTask` param until `draftExpiresAt`. */
 export interface DriveDraftInfo {
   draftTask?: DraftTask;
@@ -378,15 +377,16 @@ function parseAttributes(raw: unknown): Record<string, string> {
   return map;
 }
 
-/** The draft fields of a saved Seedance 2.5 draft; empty for any other file,
+/** The draft fields of a saved draft; empty for any other file,
  *  or when the stored reference is not a complete one. */
 function parseDraftInfo(attrs: Record<string, string>): DriveDraftInfo {
-  const draftTask = parseJsonAttr(attrs[DRAFT_TASK_ATTR]);
-  if (!isDraftTask(draftTask)) return {};
-  return {
-    draftTask: { id: draftTask.id },
-    ...(attrs[DRAFT_EXPIRES_AT_ATTR] ? { draftExpiresAt: attrs[DRAFT_EXPIRES_AT_ATTR] } : {}),
-  };
+  for (const namespace of DRAFT_ATTR_NAMESPACES) {
+    const draftTask = parseJsonAttr(attrs[`${namespace}~draftTask`]);
+    if (!isDraftTask(draftTask)) continue;
+    const draftExpiresAt = attrs[`${namespace}~draftExpiresAt`];
+    return { draftTask: { id: draftTask.id }, ...(draftExpiresAt ? { draftExpiresAt } : {}) };
+  }
+  return {};
 }
 
 function parseReaction(value: string | undefined): UserReaction | undefined {

@@ -117,3 +117,16 @@ test('legacy normalization retains app identity when read back from stored attri
   assert.equal(attributes().appId, 'custom');
   assert.equal(attributes().appType, 'native');
 });
+
+for (const namespace of ['seedance', 'kling']) {
+  test(`parseGeneration reads a saved ${namespace} draft`, () => {
+    const file = {
+      attributes: {
+        [`${namespace}~draftTask`]: '{"id":"d1"}',
+        [`${namespace}~draftExpiresAt`]: '2026-12-24T00:00:00.000Z',
+      },
+    };
+    const { draftTask, draftExpiresAt } = parseGeneration(file as never);
+    assert.deepEqual({ draftTask, draftExpiresAt }, { draftTask: { id: 'd1' }, draftExpiresAt: '2026-12-24T00:00:00.000Z' });
+  });
+}

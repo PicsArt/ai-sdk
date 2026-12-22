@@ -2620,7 +2620,7 @@ function toApiError(err, workflow, id) {
 
 // package.json
 var package_default = {
-  version: "7.75.0"};
+  version: "7.76.0"};
 
 // src/client/transport.ts
 var GATEWAY_HEADERS = {
@@ -2847,8 +2847,7 @@ var MAX_DRIVE_ATTRIBUTE_LENGTH = 2e4;
 
 // src/client/drive.ts
 var USER_REACTION_ATTR = "userReaction";
-var DRAFT_TASK_ATTR = "seedance~draftTask";
-var DRAFT_EXPIRES_AT_ATTR = "seedance~draftExpiresAt";
+var DRAFT_ATTR_NAMESPACES = ["seedance", "kling"];
 function inferResourceType(mode) {
   if (mode === "video") return "VIDEO";
   if (mode === "audio") return "AUDIO";
@@ -2989,12 +2988,13 @@ function parseAttributes(raw) {
   return map;
 }
 function parseDraftInfo(attrs) {
-  const draftTask = parseJsonAttr(attrs[DRAFT_TASK_ATTR]);
-  if (!isDraftTask(draftTask)) return {};
-  return {
-    draftTask: { id: draftTask.id },
-    ...attrs[DRAFT_EXPIRES_AT_ATTR] ? { draftExpiresAt: attrs[DRAFT_EXPIRES_AT_ATTR] } : {}
-  };
+  for (const namespace of DRAFT_ATTR_NAMESPACES) {
+    const draftTask = parseJsonAttr(attrs[`${namespace}~draftTask`]);
+    if (!isDraftTask(draftTask)) continue;
+    const draftExpiresAt = attrs[`${namespace}~draftExpiresAt`];
+    return { draftTask: { id: draftTask.id }, ...draftExpiresAt ? { draftExpiresAt } : {} };
+  }
+  return {};
 }
 function parseReaction(value) {
   return value === "like" || value === "dislike" ? value : void 0;

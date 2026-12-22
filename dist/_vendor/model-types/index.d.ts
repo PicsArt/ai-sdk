@@ -198,6 +198,7 @@ export type ModelInputById = {
   "mirelo-sfx-2.0-text-to-audio": { prompt: string; negativePrompt?: string; duration?: number; count?: 1 | 2 | 3 | 4; format?: "wav" | "mp3" | "aac" | "flac"; bitrateKbps?: number; seed?: number; };
   "mirelo-sfx-2.0-video-to-audio": { videoUrl: string; prompt?: string; negativePrompt?: string; preserveSpeech?: boolean; duration?: number; count?: 1 | 2 | 3 | 4; format?: "wav" | "mp3" | "aac" | "flac"; bitrateKbps?: number; seed?: number; };
   "mirelo-sfx-2.0-video-to-video": { videoUrl: string; prompt?: string; negativePrompt?: string; preserveSpeech?: boolean; duration?: number; count?: 1 | 2 | 3 | 4; seed?: number; };
+  "moge-3": { imageUrls: [string, ...string[]]; resolutionLevel?: number; refinementSteps?: number; fovX?: number; applyMask?: boolean; edgeThreshold?: number; exportGlb?: boolean; exportPly?: boolean; };
   "muse-image-1.0": { prompt: string; aspectRatio?: "1:1" | "3:2" | "2:3" | "16:9" | "9:16" | "4:3" | "3:4"; reasoningStrength?: "low" | "high"; moderation?: "auto" | "low" | "none"; enableImageSearch?: boolean; enableWebSearch?: boolean; enableShell?: boolean; outputFormat?: "png" | "jpeg" | "webp"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; };
   "muse-image-2.0": { prompt: string; aspectRatio?: "auto" | "1:1" | "3:2" | "2:3" | "16:9" | "9:16" | "4:3" | "3:4" | "21:9"; reasoningStrength?: "low" | "high"; outputFormat?: "webp" | "png" | "jpeg"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls?: string[]; };
   "muse-video-2.0": { prompt: string; duration?: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30; aspectRatio?: "16:9" | "9:16" | "4:3" | "3:4" | "1:1" | "21:9" | "auto"; imageUrls?: string[]; videoUrls?: string[]; audioUrls?: string[]; videoUrl?: string; };
@@ -211,8 +212,8 @@ export type ModelInputById = {
   "picsart-qwen-makeup": { imageUrls: [string, ...string[]]; prompt: string; negativePrompt?: string; };
   "picsart-sana-sprint-v1": { prompt: string; aspectRatio?: "1:1" | "4:3" | "3:4" | "3:2" | "2:3" | "16:9" | "9:16" | "2:1" | "1:2"; };
   "picsart-sod-v8-2": { imageUrls: [string, ...string[]]; };
-  "picsart-video-firegoat": { prompt: string; startFrame?: string; endFrame?: string; imageUrls?: string[]; videoUrls?: string[]; audioUrls?: string[]; resolution?: "480P" | "720P" | "768P" | "1080P"; duration?: number; aspectRatio?: "auto" | "21:9" | "16:9" | "4:3" | "1:1" | "3:4" | "9:16"; promptExpansionMode?: "none" | "balanced" | "quality"; };
-  "picsart-video-firegoat-turbo": { prompt: string; startFrame?: string; endFrame?: string; imageUrls?: string[]; videoUrls?: string[]; audioUrls?: string[]; resolution?: "480P" | "720P" | "768P" | "1080P"; duration?: number; aspectRatio?: "auto" | "21:9" | "16:9" | "4:3" | "1:1" | "3:4" | "9:16"; promptExpansionMode?: "none" | "balanced" | "quality"; };
+  "picsart-video-firegoat": { prompt: string; startFrame?: string; endFrame?: string; imageUrls?: string[]; videoUrls?: string[]; audioUrls?: string[]; resolution?: "480P" | "768P" | "1080P"; duration?: number; aspectRatio?: "auto" | "21:9" | "16:9" | "4:3" | "1:1" | "3:4" | "9:16"; promptExpansionMode?: "none" | "balanced" | "quality"; };
+  "picsart-video-firegoat-turbo": { prompt: string; startFrame?: string; endFrame?: string; imageUrls?: string[]; videoUrls?: string[]; audioUrls?: string[]; resolution?: "480P" | "768P" | "1080P"; duration?: number; aspectRatio?: "auto" | "21:9" | "16:9" | "4:3" | "1:1" | "3:4" | "9:16"; promptExpansionMode?: "none" | "balanced" | "quality"; };
   "picsart-videography": { imageUrls: [string, ...string[]]; };
   "pixverse-c1": { prompt: string; quality?: "360p" | "540p" | "720p" | "1080p"; duration?: number; generateAudio?: boolean; aspectRatio?: "16:9" | "4:3" | "1:1" | "3:4" | "9:16" | "2:3" | "3:2" | "21:9"; };
   "pixverse-c1-fusion": { prompt: string; quality?: "360p" | "540p" | "720p" | "1080p"; duration?: number; generateAudio?: boolean; aspectRatio?: "16:9" | "4:3" | "1:1" | "3:4" | "9:16" | "2:3" | "3:2" | "21:9"; imageUrls: [string, ...string[]]; };
@@ -259,6 +260,7 @@ export type ModelInputById = {
   "runway-gen4-ref": { prompt: string; aspectRatio?: "16:9" | "9:16"; imageUrls: [string, ...string[]]; };
   "runway-gen4.5": { prompt: string; duration?: 5 | 8 | 10; aspectRatio?: "16:9" | "9:16"; imageUrls?: string[]; };
   "sam-3-video": { prompt: string; videoUrl: string; detectionThreshold?: number; applyMask?: boolean; outputFormat?: "mp4" | "webm"; };
+  "sam-3-3d-objects": { imageUrls: [string, ...string[]]; prompt?: string; maskUrls?: string[]; pointPrompts?: Array<{ x: number; y: number; label?: 1 | 0; objectId?: number }>; boxPrompts?: Array<{ xMin: number; yMin: number; xMax: number; yMax: number; objectId?: number }>; detectionThreshold?: number; texturedGlb?: boolean; pointmapUrl?: string; seed?: number; };
   "seed-audio-1.5": { mode?: "text-to-audio" | "video-dubbing" | "video-translation" | "stem-separation"; prompt?: string; audioUrls?: string[]; imageUrls?: string[]; videoUrl?: string; audioUrl?: string; targetLanguage?: "en" | "zh" | "ja" | "ko" | "de" | "fr" | "pt-BR" | "th" | "id" | "vi" | "ms" | "fil" | "it" | "ru" | "nl" | "pl" | "tr" | "sv" | "es-ES" | "es-MX" | "ar" | "pt-PT" | "fi" | "da" | "no" | "cs" | "hu" | "el" | "ro" | "hi"; includeVideoAndSubtitles?: boolean; dialogueEnhancement?: "off" | "low" | "medium" | "high"; format?: "wav" | "mp3" | "pcm" | "ogg_opus"; sampleRate?: 8000 | 16000 | 24000 | 32000 | 44100 | 48000; speechRate?: number; loudnessRate?: number; pitchRate?: number; };
   "seed-audio-1.0": { prompt: string; voiceId?: string; audioUrls?: string[]; imageUrls?: string[]; format?: "wav" | "mp3" | "pcm" | "ogg_opus"; sampleRate?: 8000 | 16000 | 24000 | 32000 | 44100 | 48000; speechRate?: number; loudnessRate?: number; pitchRate?: number; aigcWatermark?: boolean; };
   "seed-tts-3.0": { prompt: string; voiceId?: string; instructions?: string; format?: "mp3" | "wav" | "pcm" | "ogg_opus"; sampleRate?: 8000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000; speed?: number; volume?: number; pitch?: number; };
@@ -319,7 +321,7 @@ export type TextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-
 export type TextModelInputById = Pick<ModelInputById, TextModelId>;
 
 /** IDs of structured-output (json-mode) models — narrows run()'s result type. */
-export type JsonModelId = "elephant-1" | "gemini-decision-1" | "gemini-decision-2" | "gpt-6-luna-decisions" | "mammoth-1" | "typesafe-evaluate";
+export type JsonModelId = "elephant-1" | "gemini-decision-1" | "gemini-decision-2" | "gpt-6-luna-decisions" | "mammoth-1" | "moge-3" | "sam-3-3d-objects" | "typesafe-evaluate";
 
 /** Ensure caller does not pass keys unsupported by the target model input shape. */
 export type NoExtraKeys<Shape, T extends Shape> = T & Record<Exclude<keyof T, keyof Shape>, never>;

@@ -130,6 +130,7 @@ export type ModelInputById = {
   "ideogram-4-5": { prompt: string; imageUrls?: string[]; mask?: string; aspectRatio?: "auto" | "source" | "1:1" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3" | "5:4" | "4:5" | "8:5" | "5:8" | "2:1" | "1:2" | "3:1" | "1:3"; resolution?: "1K" | "2K"; magicPrompt?: "auto" | "on" | "off"; quality?: "very_low" | "low" | "medium" | "high"; count?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; seed?: number; enableCopyrightDetection?: boolean; };
   "ideogram-4-5-precise-edit": { prompt: string; startFrame: string; mask?: string; contextWindow?: string; imageUrls?: string[]; quality?: "very_low" | "low" | "medium" | "high"; count?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; seed?: number; enableCopyrightDetection?: boolean; };
   "ideogram-4-6": { prompt: string; imageUrls?: string[]; mask?: string; aspectRatio?: "auto" | "source" | "1:1" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3" | "5:4" | "4:5" | "8:5" | "5:8" | "2:1" | "1:2" | "3:1" | "1:3"; resolution?: "1K" | "2K" | "4K"; magicPrompt?: "auto" | "on" | "off"; quality?: "very_low" | "low" | "medium" | "high"; count?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; seed?: number; enableCopyrightDetection?: boolean; };
+  "ideogram-4-6-layerize": { prompt?: string; startFrame: string; editableText?: boolean; resolution?: "auto" | "1K" | "2K" | "source"; };
   "ideogram-4-6-precise-edit": { prompt: string; startFrame: string; mask?: string; contextWindow?: string; imageUrls?: string[]; quality?: "very_low" | "low" | "medium" | "high"; count?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8; seed?: number; enableCopyrightDetection?: boolean; };
   "ideogram-character": { prompt: string; aspectRatio?: "16:9" | "9:16" | "1:1" | "3:4" | "4:3" | "2:3" | "3:2" | "4:5" | "5:4" | "10:16" | "16:10" | "1:2" | "2:1" | "1:3" | "3:1"; renderingSpeed?: "TURBO" | "DEFAULT" | "QUALITY"; style?: "AUTO" | "REALISTIC" | "FICTION"; count?: 1 | 2 | 4 | 6 | 8 | 10; imageUrls: [string, ...string[]]; };
   "ideogram-p-image": { prompt: string; aspectRatio?: "1:1" | "16:9" | "9:16" | "4:3" | "3:4" | "3:2" | "2:3" | "5:4" | "4:5" | "8:5" | "5:8" | "2:1" | "1:2"; resolution?: "1K" | "2K"; renderingSpeed?: "very-low" | "low" | "medium" | "high"; };
@@ -323,7 +324,7 @@ export type TextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-
 export type TextModelInputById = Pick<ModelInputById, TextModelId>;
 
 /** IDs of structured-output (json-mode) models — narrows run()'s result type. */
-export type JsonModelId = "elephant-1" | "gemini-decision-1" | "gemini-decision-2" | "gpt-6-luna-decisions" | "mammoth-1" | "moge-3" | "sam-3-3d-objects" | "typesafe-evaluate";
+export type JsonModelId = "elephant-1" | "gemini-decision-1" | "gemini-decision-2" | "gpt-6-luna-decisions" | "ideogram-4-6-layerize" | "mammoth-1" | "moge-3" | "sam-3-3d-objects" | "typesafe-evaluate";
 
 /** Ensure caller does not pass keys unsupported by the target model input shape. */
 export type NoExtraKeys<Shape, T extends Shape> = T & Record<Exclude<keyof T, keyof Shape>, never>;

@@ -317,7 +317,10 @@ export type ModelInputById = {
 };
 
 export type TypedModelId = keyof ModelInputById;
-export type ModelInput<M extends TypedModelId> = ModelInputById[M];
+/** `-latest` name → the model that serves it. */
+export type LatestModels = {"seedance-latest":"seedance-2.6","kling-latest":"kling-v4","veo-latest":"veo-3.1","gemini-nano-banana-latest":"gemini-nano-banana-3","flux-image-latest":"flux-3.1-image","elevenlabs-latest":"eleven-v4","claude-opus-latest":"claude-opus-5-5","claude-sonnet-latest":"claude-sonnet-5-6","claude-haiku-latest":"claude-haiku-5-5","gpt-astra-latest":"gpt-6.3-astra","gemini-flash-latest":"gemini-3.8-flash","minimax-latest":"minimax-m4"};
+export type ModelInput<M extends TypedModelId | keyof LatestModels> =
+  (ModelInputById & { [K in keyof LatestModels]: ModelInputById[LatestModels[K]] })[M];
 
 /** IDs of text-generation (LLM) models — narrows generateText(). */
 export type TextModelId = "claude-fable-5" | "claude-fable-5-1" | "claude-fable-5-2" | "claude-haiku-4-5" | "claude-haiku-5-5" | "claude-opus-4-8" | "claude-opus-5" | "claude-opus-5-5" | "claude-sonnet-4-6" | "claude-sonnet-5" | "claude-sonnet-5-6" | "eleven-speech-to-text" | "gemini-2.5-flash" | "gemini-3-pro" | "gemini-3.5-flash-lite" | "gemini-3.7-flash" | "gemini-3.8-flash" | "gemini-4-argon" | "gemini-4-carbon" | "gemini-4-neon" | "gpt-4.1-mini" | "gpt-4.1-nano" | "gpt-4o" | "gpt-4o-mini" | "gpt-5.1" | "gpt-5.2" | "gpt-5.5" | "gpt-5.6-luna" | "gpt-5.6-sol" | "gpt-5.6-terra" | "gpt-6-astra" | "gpt-6-luna" | "gpt-6-sol" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6.2-astra" | "gpt-6.3-astra" | "gpt-6.2-sol" | "grok-4.7" | "kimi-k3" | "kimi-k3.1-pro" | "kimi-k3.1-pro-highspeed" | "minimax-h3-context-ir" | "minimax-m3" | "minimax-m3.1-flash" | "minimax-m4";

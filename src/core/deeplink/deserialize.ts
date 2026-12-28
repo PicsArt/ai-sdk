@@ -1,6 +1,7 @@
 import type { GenerationContext } from '../types.ts';
 import type { DeepLinkPayloadV1, DeepLinkResult } from './types.ts';
 import { getModel } from '../model-registry.ts';
+import { resolveModelRef } from '../model-ref.ts';
 import { transferValues } from '../descriptors/utils.ts';
 import { decode } from './codec.ts';
 import { sanitizePrompt, isAllowedUrl } from './sanitize.ts';
@@ -40,7 +41,9 @@ export function deserializePayload(encoded: string): DeepLinkResult | null {
 
   const warnings: string[] = [];
   const context: Partial<GenerationContext> = {};
-  const model = getModel(data.m);
+  // A link built from a post may carry the model in another app's spelling.
+  const known = getModel(data.m);
+  const model = known ?? resolveModelRef(data.m, data.i?.length || data.sf ? 'i2v' : 't2v');
   const modelKnown = !!model;
 
   if (!modelKnown) {
@@ -96,5 +99,5 @@ export function deserializePayload(encoded: string): DeepLinkResult | null {
     }
   }
 
-  return { modelId: data.m, context, modelKnown, warnings };
+  return { modelId: known || !model ? data.m : model.id, context, modelKnown, warnings };
 }

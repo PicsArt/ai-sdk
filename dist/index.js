@@ -1939,7 +1939,7 @@ var WorkflowsSocket = class {
   async createSocket(conn) {
     let io;
     try {
-      ({ io } = await import('./esm-debug-3SQICTIF.js'));
+      ({ io } = await import('./esm-debug-TBI6HGGG.js'));
     } catch {
       throw new WorkflowsError({
         httpStatusCode: 400,
@@ -2620,7 +2620,7 @@ function toApiError(err, workflow, id) {
 
 // package.json
 var package_default = {
-  version: "7.83.0"};
+  version: "7.84.0"};
 
 // src/client/transport.ts
 var GATEWAY_HEADERS = {
@@ -4073,6 +4073,37 @@ function serializePayload(modelId, context) {
   return encode(payload);
 }
 
+// src/core/model-ref.ts
+var ALIASES = {
+  ray2: "luma-ray-2",
+  rayflash2: "luma-ray-flash-2",
+  veo31generatepreview: "veo-3.1",
+  veo31generate001: "veo-3.1",
+  veo31fastgeneratepreview: "veo-3.1-fast",
+  veo31fastgenerate001: "veo-3.1-fast",
+  h3max: "minimax-h3-max",
+  h3maxturbo: "minimax-h3-max-turbo",
+  wan30: "wan-3.0-video"
+};
+var FAMILIES = {
+  wan27: ["wan-2.7-t2v", "wan-2.7-i2v", "wan-2.7-r2v", "wan-2.7-video-edit"],
+  v6: ["pixverse-v6", "pixverse-v6-image"]
+};
+var normalize2 = (ref) => ref.toLowerCase().replace(/[-_.\s]/g, "");
+function resolveModelRef(ref, inputType) {
+  const target = normalize2(ref);
+  if (!target) return void 0;
+  const models = activeModels();
+  const byId = (id) => models.find((model) => model.id === id);
+  const pick = (found) => found.find((model) => model.inputType === inputType) ?? found.find((model) => model.inputType === "t2v") ?? found[0];
+  const exact = byId(ref.trim());
+  if (exact) return exact;
+  const alias = Object.hasOwn(ALIASES, target) ? byId(ALIASES[target]) : void 0;
+  if (alias) return alias;
+  const family = Object.hasOwn(FAMILIES, target) ? FAMILIES[target] : [];
+  return models.find((model) => normalize2(model.id) === target) ?? pick(models.filter((model) => model.modelId && normalize2(model.modelId) === target)) ?? pick(models.filter((model) => family.includes(model.id))) ?? findModel(ref);
+}
+
 // src/core/deeplink/sanitize.ts
 var ALLOWED_URL_PATTERNS = [
   /^https:\/\/([a-z0-9-]+\.)*picsart\.com(\/|$)/i,
@@ -4120,7 +4151,8 @@ function deserializePayload(encoded) {
   if (!isValidPayload(data)) return null;
   const warnings = [];
   const context = {};
-  const model = getModel(data.m);
+  const known = getModel(data.m);
+  const model = known ?? resolveModelRef(data.m, data.i?.length || data.sf ? "i2v" : "t2v");
   const modelKnown = !!model;
   if (!modelKnown) {
     warnings.push(`Unknown model: ${data.m}`);
@@ -4167,7 +4199,7 @@ function deserializePayload(encoded) {
       Object.assign(context, data.o);
     }
   }
-  return { modelId: data.m, context, modelKnown, warnings };
+  return { modelId: known || !model ? data.m : model.id, context, modelKnown, warnings };
 }
 
 // src/core/deeplink/url.ts
@@ -4178,4 +4210,4 @@ function decodeDeepLinkPayload(encoded) {
   return deserializePayload(encoded);
 }
 
-export { ApiError, ExecutionMode as ApiRunMode, DEFAULT_VISIBLE_RELEASES, GenerationEventType, Model, buildFilename, buildGenerationAttributes, catalog, createClient, decodeDeepLinkPayload, encodeDeepLinkPayload, expectedOutputFormat, findModel, getModel, getVoiceById, inferResourceType, isVisibleForReleases, parseGeneration, releaseOf, resolveExtension, toAvatarOption, toVoiceOption };
+export { ApiError, ExecutionMode as ApiRunMode, DEFAULT_VISIBLE_RELEASES, GenerationEventType, Model, buildFilename, buildGenerationAttributes, catalog, createClient, decodeDeepLinkPayload, encodeDeepLinkPayload, expectedOutputFormat, findModel, getModel, getVoiceById, inferResourceType, isVisibleForReleases, parseGeneration, releaseOf, resolveExtension, resolveModelRef, toAvatarOption, toVoiceOption };

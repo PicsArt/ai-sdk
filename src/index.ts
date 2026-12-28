@@ -154,3 +154,4 @@ export { encodeDeepLinkPayload, decodeDeepLinkPayload } from './core/deeplink/in
 
 export { isVisibleForReleases, releaseOf, DEFAULT_VISIBLE_RELEASES } from './core/visibility.ts';
 export { getModel, findModel } from './core/model-registry.ts';
+export { resolveModelRef } from './core/model-ref.ts';

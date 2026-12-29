@@ -216,6 +216,7 @@ export type ModelInputById = {
   "picsart-sod-v8-2": { imageUrls: [string, ...string[]]; };
   "picsart-video-firegoat": { prompt: string; startFrame?: string; endFrame?: string; imageUrls?: string[]; videoUrls?: string[]; audioUrls?: string[]; resolution?: "480P" | "768P" | "1080P" | "2K"; duration?: number; aspectRatio?: "auto" | "21:9" | "16:9" | "4:3" | "1:1" | "3:4" | "9:16"; promptExpansionMode?: "none" | "balanced" | "quality"; };
   "picsart-video-firegoat-turbo": { prompt: string; startFrame?: string; endFrame?: string; imageUrls?: string[]; videoUrls?: string[]; audioUrls?: string[]; resolution?: "480P" | "768P" | "1080P" | "2K"; duration?: number; aspectRatio?: "auto" | "21:9" | "16:9" | "4:3" | "1:1" | "3:4" | "9:16"; promptExpansionMode?: "none" | "balanced" | "quality"; };
+  "picsart-video-firegoat-untoon": { videoUrl: string; };
   "picsart-videography": { imageUrls: [string, ...string[]]; };
   "pixverse-c1": { prompt: string; quality?: "360p" | "540p" | "720p" | "1080p"; duration?: number; generateAudio?: boolean; aspectRatio?: "16:9" | "4:3" | "1:1" | "3:4" | "9:16" | "2:3" | "3:2" | "21:9"; };
   "pixverse-c1-fusion": { prompt: string; quality?: "360p" | "540p" | "720p" | "1080p"; duration?: number; generateAudio?: boolean; aspectRatio?: "16:9" | "4:3" | "1:1" | "3:4" | "9:16" | "2:3" | "3:2" | "21:9"; imageUrls: [string, ...string[]]; };

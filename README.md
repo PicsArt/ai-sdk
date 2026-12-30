@@ -318,7 +318,7 @@ console.log(res.text)
 console.log(res.raw)            // full backend response — usage, finish_reason, etc.
 
 // Gemini accepts video input
-await ai.generateText('gemini-3-pro', {
+await ai.generateText('gemini-4-carbon', {
   prompt: 'Summarize this clip',
   videoUrl: 'https://cdn.example.com/clip.mp4',
 })
